@@ -1,0 +1,33 @@
+constrains :-- will send the data into a table based on condition OR will send only validate data into the table
+
+unique         -- data must be different from previous data,
+                --will accept the null 	values
+not null      -- will not allow the null values
+		          - will allow the duplicates values
+default       -- will send automatically the data into a column when data is null
+check         -- check condition before enter the 	data into a column
+auto increment -- will increase values by defautly 1 to n no.rows
+
+
+>>>create table table_name(
+column_name datatype constraints
+
+);
+
+>>>create table table_name(
+column_name datatype default value
+
+);
+
+
+
+>>>create table table_name(
+column_name datatype check (condition)
+
+);
+
+>>>create table table_name(
+column_name datatype unique auto_increment
+
+)auto_increment=num;
+
