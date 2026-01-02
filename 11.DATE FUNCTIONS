@@ -1,0 +1,21 @@
+date functions : will perform on date type of data
+
+now()    -- will return present date and time
+current_date() (or)curdate() -- will return present date
+current_time() (or)curtime() -- will return present time
+date_add('yyyy-mm-dd',interval days_count day)--
+ 	will add no.of day to given date
+date_sub('yyyy-mm-dd',interval days_count day)--
+	will remove no.of days from given date
+
+datediff('yyyy-mm-dd','yyyy-mm-dd') --
+will count the no.of days between two dates
+
+extract() --
+
+>>>extract(year/month/day/hour/minute/second from 'yyyy-mm-dd HH:MM:SS')
+
+
+>>>change the date format :
+
+>>>date_format(str_to_date(column_name,'%d-%m-%Y'),'%Y-%m-%d')
