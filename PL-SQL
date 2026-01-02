@@ -1,0 +1,217 @@
+Below is a complete, clear, start-to-end guide to using PL/SQL-style programming in MySQL.
+MySQL does not support PL/SQL directly, but it does support stored programs, which include:
+Stored procedures
+Stored functions
+Variables
+IF statements
+Loops
+Cursors
+Exceptions (handlers)
+This guide teaches you how to write MySQL stored-programming code as the PL/SQL equivalent.
+
+📘 PL/SQL Equivalent in MySQL – Complete Notes (Beginner to Advanced)
+
+1️⃣ What is MySQL Stored Programming?
+MySQL stored programs are blocks of SQL + procedural code stored in the database.
+They allow:
+✔ Variables
+✔ Loops
+✔ Conditions
+✔ Error handling
+✔ Cursors
+✔ Functions
+✔ Procedures
+Equivalent to Oracle PL/SQL, but syntax is different.
+
+2️⃣ DELIMITER – The First Key Concept
+MySQL needs a custom delimiter so it knows where a procedure ends.
+DELIMITER $$
+After finishing:
+DELIMITER ;
+
+3️⃣ Creating a Procedure
+MySQL Equivalent of PL/SQL Anonymous Block
+MySQL:
+DELIMITER $$
+
+CREATE PROCEDURE demo()
+BEGIN
+    SELECT 'Hello World';
+END $$
+
+DELIMITER ;
+Call it:
+CALL demo();
+
+4️⃣ Variables in MySQL
+Declare variables (inside procedures only)
+DECLARE x INT DEFAULT 10;
+DECLARE msg VARCHAR(100) DEFAULT 'Hello';
+Assign values
+SET x = 20;
+SET msg = 'Hi';
+Print values (MySQL has no DBMS_OUTPUT)
+Use:
+SELECT msg;
+
+5️⃣ IF / ELSE in MySQL
+IF x > 10 THEN
+    SELECT 'x is greater';
+ELSE
+    SELECT 'x is smaller';
+END IF;
+
+6️⃣ CASE Statement
+CASE 
+    WHEN x = 1 THEN SELECT 'One';
+    WHEN x = 2 THEN SELECT 'Two';
+    ELSE SELECT 'Other';
+END CASE;
+
+7️⃣ Loops in MySQL
+MySQL supports 3 loop types + LEAVE & ITERATE (like EXIT and CONTINUE).
+
+🟦 1. LOOP
+DECLARE i INT DEFAULT 1;
+
+myloop: LOOP
+    SELECT i;
+    SET i = i + 1;
+    
+    IF i > 5 THEN
+        LEAVE myloop;   -- exit loop
+    END IF;
+END LOOP myloop;
+
+🟩 2. WHILE
+DECLARE i INT DEFAULT 1;
+
+WHILE i <= 5 DO
+    SELECT i;
+    SET i = i + 1;
+END WHILE;
+
+🟨 3. REPEAT (Executes at least once)
+DECLARE i INT DEFAULT 1;
+
+REPEAT
+    SELECT i;
+    SET i = i + 1;
+UNTIL i > 5
+END REPEAT;
+
+8️⃣ CURSORS (Loop through query results)
+Equivalent of PL/SQL explicit cursor.
+DECLARE done INT DEFAULT 0;
+DECLARE emp_name VARCHAR(100);
+
+DECLARE cur CURSOR FOR 
+    SELECT name FROM employees;
+
+DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+
+OPEN cur;
+
+read_loop: LOOP
+    FETCH cur INTO emp_name;
+    
+    IF done = 1 THEN 
+        LEAVE read_loop;
+    END IF;
+
+    SELECT emp_name;
+END LOOP;
+
+CLOSE cur;
+
+9️⃣ EXCEPTION HANDLING in MySQL
+MySQL uses handlers (similar to PL/SQL exceptions).
+Continue execution:
+DECLARE CONTINUE HANDLER FOR SQLEXCEPTION
+    SELECT 'Error occurred';
+Exit the procedure on error:
+DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    SELECT 'Fatal error!';
+
+🔟 Stored Functions in MySQL
+Equivalent to PL/SQL functions.
+DELIMITER $$
+
+CREATE FUNCTION add_numbers(a INT, b INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    RETURN a + b;
+END$$
+
+DELIMITER ;
+Call:
+SELECT add_numbers(10, 20);
+
+1️⃣1️⃣ IN, OUT, INOUT Parameters
+CREATE PROCEDURE test_params(IN x INT, OUT y INT, INOUT z INT)
+BEGIN
+    SET y = x * 2;
+    SET z = z + 10;
+END;
+Call:
+SET @z = 5;
+CALL test_params(4, @out, @z);
+SELECT @out, @z;
+
+1️⃣2️⃣ Triggers (Same concept as PL/SQL)
+CREATE TRIGGER before_insert_emp
+BEFORE INSERT ON employees
+FOR EACH ROW
+BEGIN
+    SET NEW.created_at = NOW();
+END;
+
+1️⃣3️⃣ Views
+CREATE VIEW active_users AS
+SELECT * FROM users WHERE status = 'active';
+
+1️⃣4️⃣ Transactions
+Similar to PL/SQL:
+START TRANSACTION;
+
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+
+COMMIT;
+Rollback:
+ROLLBACK;
+
+📚 SUMMARY — PL/SQL Equivalent Features in MySQL
+PL/SQL Feature
+MySQL Equivalent
+Anonymous block
+❌ Not supported
+Procedures
+✔ Supported
+Functions
+✔ Supported
+Variables
+✔ DECLARE / SET
+DBMS_OUTPUT.PUT_LINE
+❌ Use SELECT
+Loops
+✔ LOOP, WHILE, REPEAT
+EXIT
+✔ LEAVE
+CONTINUE
+✔ ITERATE
+Cursors
+✔ Supported
+Exceptions
+✔ HANDLER
+Packages
+❌ Not supported
+Triggers
+✔ Supported
+
+
+🎯 Want a PDF-like formatted version of this?
+🎯 Want example questions and practice exercises?
+Just tell me — I can generate them!
+
