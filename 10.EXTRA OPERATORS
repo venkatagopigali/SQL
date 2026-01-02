@@ -1,0 +1,42 @@
+OPERATORS:--
+
+LIKE        -- WILL EXTRACT THE DATA BASED ON 			FORMAT STRING
+
+WILDCARD FUNCTIONS:
+
+%  -- MUTLIPLE CHARACTERS
+_  -- SINGLE CHARACTER
+
+>>>SELECT * FROM TABLE_NAME WHERE COLUMN_NAME LIKE 'FORMAT_STRING';
+
+
+AS         -- will change the table name or 			column_name temperorly
+
+>>>select column_name as new name from table_name;
+
+BETWEEN    -- will return the all values between 		two range of values
+>>>select * from table_name where column_name 
+between start and end;
+
+UNION       -- will return all values from both tables and return only once which are duplicated
+>>>select * from tb1
+union
+select * from tb2;
+
+UNION ALL   -- will return all values from both table includes duplicates
+
+>>>select * from tb1
+union all 
+select * from tb2; 
+
+INTERSECT   -- will return only common values from 		both tables
+
+>>>select * from tb1
+intersect
+select * from tb2;
+
+EXCEPT  -- will return uncommon values from first table
+
+>>>select * from tb1
+except
+select * from tb2;
