@@ -41,3 +41,57 @@ distinct    -- will return all values but will return only wise whic duplicates
 offset -- will select no.of rows to be skipped
 
 >>>>>>select * from table_name limit no.of_rows_to_be_select offset no.of_rows_to_be_skipped;
+
+
+
+
+
+
+
+=========================================================================================================================================
+
+USE D8R;
+
+create table voter(
+id int unique auto_increment,
+name varchar(100) not null,
+age int check (age>=18),
+address varchar(100) default 'hyd',
+email varchar(100) unique
+);
+
+desc voter;
+
+insert into voter(name,age,address,email) values('venkat',18,'Hyderabad','v@gmail.com');
+
+insert into voter(name,age,email) values('venkat',19,'e@gmail.com');
+
+select * from voter;
+
+select * from voter where age=18;
+
+select * from voter where (age=18 and id=1) or (age=18 and id>=6);
+
+select * from voter where age=18 and (id=1 or id=6);
+
+select * from voter where age=18 and id in (1,6);
+
+select * from voter;
+
+select * from voter where email='c@gmail.com' and id in (1,4,7);
+
+select * from voter;
+
+select * from voter order by id desc;
+
+select * from voter order by email desc;
+
+select id,name from voter;
+
+select * from voter limit 100;
+
+select * from voter;
+
+select * from voter limit 10 offset 4;
+
+select * from voter limit 3 offset 4;
