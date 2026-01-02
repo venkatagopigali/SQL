@@ -1,0 +1,50 @@
+DML -- MANIPULATE DATA IN A TABLES or perform operation on table data
+
+INSERT  - will enter a new record into table
+UPDATE  -- WILL MODIFY THE EXSTING DATA
+DELETE  -- will remove the rows from table 		based on condition
+
+insert 
+===================================================================================
+>>>insert into table_name values(v1,v2,v3-----);
+
+
+>>>insert into table_name values(v1,v2,v3-----),(v1,v2,v3-----);
+
+
+>>>insert into table_name(column_name) values(v1);
+
+
+
+>>>before execute the update command we will disable security options
+
+>>>set sql_safe_updates=0;
+
+
+update:
+=======================================================================
+
+>>>update table_name set column_name=new_value where condition;
+
+delete:
+=================================================================
+
+>>>delete from table_name where condition;
+
+
+enable security options
+
+>>>set sql_safe_updates=1;
+
+
+
+0	4	07:25:19	update d6r set name='ravi' where sno=1	Error Code: 1175. You are using safe update mode and you tried to update a table without a WHERE that uses a KEY column. 
+ To disable safe mode, toggle the option in Preferences -> SQL Editor and reconnect.	0.016 sec
+
+
+
+
+
+
+
+
