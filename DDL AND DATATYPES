@@ -1,0 +1,102 @@
+DDL --  DATA DEFINITION LANGUAGE
+
+-- DATABASE CREATION, OPERATION ON TABLE ARCHITECTURE
+
+-- CREATE     ---will create a table or database or views or procedures or triggers etc---
+-- ALTER      ---will modify the table architecture
+-- TRUNCATE   ---will delete the total data from a 		table except table architecture
+-- DROP       ---will remove the entire table from           		database
+-- RENAME     ---will change the table name
+
+display the databases:
+
+>>>SHOW DATABASES;
+
+selecting the database:
+
+>>>USE DATABASE_NAME;
+
+to display the tables
+
+>>>show tables;
+
+CREATE --
+======================================================
+
+DATABASE CREATION
+
+>>>CREATE DATABASE DATABASE_NAME;
+
+table creation:
+
+>>>CREATE TABLE TABLE_NAME(
+column_name datatype,
+column_name datatype
+
+);
+
+datatypes :-- which type data it is
+
+int           -- numbers can be accepted without 	     decimal point  -- 4 bytes -- 2**31
+bigint       -- numbers can be accepted without 	  decimal points  -- 8 bytes   -- 2**63
+float     -- numbers in decimal points -- 4bytes
+double    -- numbers in decimal points -- 8 bytes
+decimal(s,p)-numbers in decimal points --
+varchar(s)  --will store string type of data -255
+char(s)     --will store string type of data -255
+text        -- will store no.of characters
+date    -- will store date type data 'yyyy-mm-dd' 
+time    -- will store time type data 'HH:MM:SS'
+datetime-- will store both date and time
+		'YYYY-MM-DD HH:MM:SS'
+
+
+alter :
+=========================================================================================
+
+add column:
+
+at last:
+
+>>>alter table table_name add column column_name datatype;
+
+at middle:
+
+>>>alter table table_name add column column_name datatype after exsting_column;
+
+at start:
+
+>>>alter table table_name add column column_name datatype first;
+
+
+remove the column;
+
+>>>alter table table_name drop column column_name;
+
+rename column:
+
+>>>alter table table_name rename column old_column_name to new_column_name;
+
+change the datatype:
+
+>>>alter table table_name modify column column_name new_datatype;
+
+
+rename:
+============================================================================================
+
+>>>rename table old_name to new_name;
+
+
+truncate:
+===========================================================================================
+
+>>>truncate table table_name;
+
+drop:
+==========================================================================================
+
+>>>drop table table_name;
+
+
+
