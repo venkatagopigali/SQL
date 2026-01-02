@@ -1,0 +1,43 @@
+clauses :--  will extract the data based condtion from the table
+
+where
+order by
+limit
+group by
+having
+distinct
+offset
+
+where      -- will grouping the data based on condition OR filter the data based on conditio
+>>>select * from table_name where condition;
+
+order by   -- will set the table either asc/desc
+
+>>>select * from table_name order by column_name;                       # by defalutly it will take ascending order
+
+>>>select * from table_name order by column_name asc;
+
+>>>select * from table_name order by column_name desc;
+
+limit      -- will select no.of rows you want
+
+>>>select * from table_name limit no.of rows;
+
+
+group by  -- will group the data with out condition
+
+>>>select column_name from table_name group by column_name;
+
+having     -- will perform the condition on 			grouping data
+
+>>>select column_name from table_name group by column_name having condition;
+
+
+distinct    -- will return all values but will return only wise whic duplicates
+
+>>>select distinct column_name from table_name;
+
+
+offset -- will select no.of rows to be skipped
+
+>>>>>>select * from table_name limit no.of_rows_to_be_select offset no.of_rows_to_be_skipped;
