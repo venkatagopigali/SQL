@@ -1,0 +1,220 @@
+
+
+# 🟢 **BASIC SETUP & CREATE TABLE**
+
+1. Create a database named `college`.
+2. Use the `college` database.
+3. Create a table `students` with columns: `id`, `name`, `age`, `department`.
+4. Set `id` as PRIMARY KEY.
+5. Create a table `courses` with `course_id`, `course_name`, `credits`.
+6. Create a table `teachers` with `teacher_id`, `teacher_name`, `salary`.
+7. Create a table with different data types (INT, VARCHAR, DATE).
+8. Create a table with NOT NULL constraint.
+9. Create a table with DEFAULT value.
+10. Create a table using AUTO_INCREMENT.
+
+---
+
+# 🟢 **INSERT, UPDATE, DELETE**
+
+11. Insert one record into `students`.
+12. Insert multiple records into `students`.
+13. Insert values into selected columns only.
+14. Update the age of a student.
+15. Update department of all students.
+16. Delete a student using WHERE condition.
+17. Delete all students from table.
+18. Insert data from one table into another.
+19. Increase salary of all teachers by 10%.
+20. Delete students whose age is less than 18.
+
+---
+
+# 🟢 **ALTER, DROP, TRUNCATE, RENAME**
+
+21. Add a new column `email` to `students`.
+22. Change the data type of `age`.
+23. Rename column `department` to `dept`.
+24. Drop column `email`.
+25. Rename table `students` to `student_info`.
+26. Truncate table `student_info`.
+27. Drop table `teachers`.
+28. Add UNIQUE constraint to email.
+29. Remove UNIQUE constraint.
+30. Add CHECK constraint for age > 17.
+
+---
+
+# 🟢 **CONSTRAINTS & KEYS**
+
+31. Create a table with PRIMARY KEY.
+32. Create a table with FOREIGN KEY.
+33. Insert data that violates UNIQUE constraint.
+34. Insert NULL into NOT NULL column.
+35. Create table with CHECK constraint.
+36. Create table with DEFAULT value.
+37. Demonstrate AUTO_INCREMENT.
+38. Add FOREIGN KEY using ALTER.
+39. Drop FOREIGN KEY.
+40. Show PRIMARY KEY in table structure.
+
+---
+
+# 🟢 **WHERE, ORDER BY, LIMIT, DISTINCT**
+
+41. Select students from a specific department.
+42. Select students whose age > 20.
+43. Sort students by age (ascending).
+44. Sort students by name (descending).
+45. Display first 5 students.
+46. Display unique departments.
+47. Select students with age BETWEEN 18 and 22.
+48. Select students whose name starts with ‘A’.
+49. Select students whose name contains ‘an’.
+50. Select students NOT from IT department.
+
+---
+
+# 🟢 **AGGREGATE FUNCTIONS & GROUP BY**
+
+51. Find total number of students.
+52. Find average age of students.
+53. Find maximum age.
+54. Find minimum age.
+55. Count students in each department.
+56. Display departments having more than 3 students.
+57. Calculate total salary of teachers.
+58. Find average salary department-wise.
+59. Count courses with credits > 3.
+60. Use HAVING with SUM.
+
+---
+
+# 🟢 **JOINS**
+
+61. Create two tables with common column.
+62. Perform INNER JOIN on students and courses.
+63. Perform LEFT JOIN.
+64. Perform RIGHT JOIN.
+65. Perform FULL OUTER JOIN.
+66. Perform CROSS JOIN.
+67. Perform SELF JOIN.
+68. Join three tables together.
+69. Use table alias in JOIN.
+70. Join tables using USING clause.
+
+---
+
+# 🟢 **SUBQUERIES**
+
+71. Find students with maximum age.
+72. Find students older than average age.
+73. Display departments having highest student count.
+74. Use subquery in WHERE clause.
+75. Use subquery in SELECT clause.
+76. Use subquery with IN operator.
+77. Use subquery with EXISTS.
+78. Use correlated subquery.
+79. Delete records using subquery.
+80. Update records using subquery.
+
+---
+
+# 🟢 **SET OPERATORS**
+
+81. Use UNION on two tables.
+82. Use UNION ALL.
+83. Use INTERSECT.
+84. Use EXCEPT.
+85. Combine ORDER BY with UNION.
+86. Remove duplicates using UNION.
+87. Use SET operators with WHERE.
+88. Combine LIMIT with UNION.
+89. Compare UNION and JOIN result.
+90. Insert UNION result into table.
+
+---
+
+# 🟢 **DATE & STRING FUNCTIONS**
+
+91. Display current date.
+92. Display current time.
+93. Calculate age from DOB.
+94. Extract year from date.
+95. Add 10 days to date.
+96. Convert string to uppercase.
+97. Convert string to lowercase.
+98. Find length of student name.
+99. Concatenate first and last name.
+100. Extract substring from name.
+
+---
+
+# 🟢 **WINDOW FUNCTIONS**
+
+101. Assign row number to students.
+102. Rank students by age.
+103. Use DENSE_RANK.
+104. Calculate running total.
+105. Partition students by department.
+106. Find highest salary per department.
+107. Use LEAD function.
+108. Use LAG function.
+109. Compare current and previous salary.
+110. Use window function with ORDER BY.
+
+---
+
+# 🟢 **VIEWS, PROCEDURES, TRIGGERS**
+
+111. Create a VIEW of students.
+112. Select data from VIEW.
+113. Drop a VIEW.
+114. Create stored procedure to insert data.
+115. Create procedure with parameter.
+116. Call a stored procedure.
+117. Create BEFORE INSERT trigger.
+118. Create AFTER UPDATE trigger.
+119. Drop trigger.
+120. Show triggers.
+
+---
+
+# 🟢 **TCL & DCL**
+
+121. Start a transaction.
+122. Commit a transaction.
+123. Rollback transaction.
+124. Create savepoint.
+125. Rollback to savepoint.
+126. Grant SELECT permission.
+127. Grant INSERT permission.
+128. Revoke permission.
+129. Create user.
+130. Show user privileges.
+
+---
+
+# 🟢 **CASE, CTE, NORMALIZATION**
+
+131. Use CASE to assign grades.
+132. Use CASE in SELECT.
+133. Use CASE in UPDATE.
+134. Create CTE.
+135. Use recursive CTE.
+136. Use CTE with JOIN.
+137. Identify unnormalized table.
+138. Convert table to 1NF.
+139. Convert table to 2NF.
+140. Convert table to 3NF.
+
+---
+
+### ✅ If you want next:
+
+* 💡 **Answers (SQL queries) for each practical**
+* 📘 **Lab manual format**
+* 🎓 **University exam SQL programs**
+* 📄 **Printable PDF**
+
+Just tell me what you need next 👍
