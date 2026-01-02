@@ -13,3 +13,83 @@ membership   --will check values present or not in a table
 
 identity    --will check memory location the data present or not
                 (is,is not)
+
+===========================================================================================
+use d8r;
+
+show tables;
+
+create table vishnu(
+rollnum int unique,
+name varchar(100)
+);
+
+desc vishnu;
+
+insert into vishnu values();
+
+select * from vishnu;
+
+create table deepak(
+sno int,
+name varchar(100) not null
+);
+
+desc deepak;
+
+insert into deepak(sno) values(2,'gopi');
+
+select * from deepak;
+
+create table clg(
+sno int,
+marks int check (marks>35 and marks<=100)
+);
+
+insert into clg values(3,101);
+
+select * from clg;
+
+create table uni(
+sno int,
+name varchar(100),
+course varchar(100) default 'b.tech'
+);
+
+desc uni;
+
+insert into uni values(1,'manasa','degree');
+
+insert into uni(sno) values(1);
+
+select * from uni;
+
+create table ins(
+sno int unique auto_increment,
+name varchar(100)
+);
+
+desc ins;
+
+desc vishnu;
+
+insert into ins(name) values('rakesh'),('sharath'),('chandu');
+
+select * from ins;
+
+delete from ins where sno=9;
+
+create table ins1(
+sno int unique auto_increment,
+name varchar(100)
+)auto_increment=100;
+
+insert into ins1(name) values('rakesh'),('sharath'),('chandu');
+
+select * from ins1;
+
+insert into ins1 values(102,'zaheer');
+
+delete from ins1 where sno=102;
+
+
