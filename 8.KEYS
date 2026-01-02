@@ -1,0 +1,97 @@
+keys --  will establish the connection between two tables
+
+primary key -  will mention which type column is available to establish connection between two or more tables
+
+>>>unique,not null
+
+
+foreign key -  will link the two or more tables
+
+
+>>>create table tb1(
+column_name1 datatype primary key,
+column_name2 datatype,
+);
+>>>create table tb2(
+column_name1 datatype,
+column_name3 datatype,
+foreign key (column_name1) references tb1(column_name1)
+);
+
+
+
+
+
+
+===================================================
+use d6r;
+
+show tables;
+
+create table emp1(
+id  int primary key,
+name varchar(100),
+dept varchar(100),
+age int
+);
+create table salary(
+id int,
+salary float,
+role varchar(100),
+foreign key (id) references emp1(id)
+);
+
+
+
+show tables;
+
+select * from emp1;
+
+select * from salary;
+
+insert into emp1 values(2,'balaji','cse',25);
+
+insert into salary values(2,10000,'data analyst');
+
+create table sm(
+id int primary key,
+name varchar(100),
+weight float
+);
+
+create table pr(
+id int,
+colors varchar(100) primary key,
+price int,
+foreign key (id) references sm(id)
+);
+
+create table qu(
+colors varchar(100),
+quantity int,
+discount float,
+foreign key (colors) references pr(colors)
+);
+
+drop table pr;
+
+create table sales(
+id int,
+colors varchar(100),
+profit int primary key,
+loss int,
+foreign key (id) references sm(id),
+foreign key (colors) references pr(colors)
+);
+
+
+create table qq(
+sno int primary key,
+email varchar(100) primary key,
+age int
+);
+
+
+
+
+
