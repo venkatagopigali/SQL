@@ -1,0 +1,15 @@
+operators :-- will perfoem operation between operands or operand to values or values
+
+ex:a+a/b,a=10,10/10
+
+airthemetic  --will perform mathematical operation
+		          (+,-,*,/,%)
+assignment   --will compare the two values or operands
+                (=,>,<,<=,>=,!=,<>)
+logical      --will check the condition true or false
+                (and,or,not)
+membership   --will check values present or not in a table
+                (in,not in)
+
+identity    --will check memory location the data present or not
+                (is,is not)
