@@ -1,0 +1,126 @@
+case statement:  will used to declare more then one 		condition
+
+case
+when condition1 then 'result'
+when condition2 then 'result'
+when condition3 then 'result'
+else 'result'
+end
+
+cte --  Commonn table expressions
+-- used to perform operations on column which are stored ad temperorly
+
+with cte as
+(
+-- command
+)
+operations;
+
+======================================================================================================
+use d6r;
+
+select * from eco;
+
+set sql_safe_updates=0;
+
+update eco set quantity=100 where orderid=1001;
+
+rollback;
+
+select * from eco;
+
+set autocommit=0;
+
+delete from eco where orderid=1001;
+
+commit;
+
+rollback;
+
+set autocommit=1;
+
+select * from eco;
+
+begin;
+delete from eco where orderid<=1050;
+savepoint a;
+delete from eco where orderid<=1100;
+savepoint b;
+delete from eco where orderid<=1150;
+savepoint c;
+rollback to a;
+
+
+select * from eco;
+
+select distinct quantity from eco;
+
+alter table eco add column dis varchar(100);
+
+update eco set dis='5%' where quantity>=3 and quantity<4;
+
+
+select *,
+case
+when quantity>=5 then '10%'
+when quantity>=3 then '5%'
+when quantity>=1 then '3%'
+else 'no discount'
+end as e
+ from eco;
+ 
+select * from eco;
+
+update eco set discount1=(
+case
+when quantity>=5 then '10%'
+when quantity>=3 then '5%'
+when quantity>=1 then '3%'
+else 'no discount'
+end
+);
+select * from eco;
+alter table eco add column discount1 varchar(50);
+
+with cte as(
+select *,(unitprice/quantity) as e from eco
+)
+select * from cte where e>5000;
+
+
+
+select * from eco;
+
+with dense as(
+select *,dense_rank() over(partition by category order by totalprice desc) as e from eco
+)
+select * from dense where e=2;
+
+select * from 10k;
+
+create table t2(
+id int,
+marks int
+);
+
+insert into t2 values(1,100),(2,88),(3,99),(4,45),(5,67),(6,13),(7,77),(8,100);
+
+with cte as(
+select *,case
+when marks>90 then 'A'
+when marks>80 then 'B'
+when marks>70 then 'C'
+else 'F'
+end as grade
+from t2
+)
+select id,marks from cte where grade='a';
+
+select * from t2;
+
+create view mark as
+select * from t2 where marks>90;
+
+select * from mark;
+
+
