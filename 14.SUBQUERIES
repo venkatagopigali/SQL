@@ -1,0 +1,103 @@
+SUBQUERIES :-- A QUERY WITH IN THE ANOTHER QUERY
+
+single row     --  condition will return as 		single row and single column
+		              (=,>,<,>=,<=,<>)
+multi row      -- condition will return as 		single column and more 	then one row 
+                  (in,not in)
+
+multi column  -- 
+CASE1: -- condition will return as more then one column and single
+            (=,!=,<,>,<=,>=)
+
+CASE2: -- condition will return as more then one row more then one column 
+            (IN,NOT IN)
+
+
+nested       -- more one inner query
+correlated   -- inner query will take the 		help of outer query to form 		condition
+=============================================================================================================================
+
+use d6r;
+
+select * from emp;
+
+
+select * from emp where city=
+(select city from emp where name='ravi');
+
+
+select * from emp where (department,city)=
+(select department,city from emp where name='ravi');
+
+select * from emp;
+
+select * from emp where 
+age>(select age from emp where name='divya') 
+and 
+city=(select city from emp where name='divya');
+
+
+select * from emp where (age,salary)<
+(select age,salary from emp where name='ravi');
+
+select * from emp;
+
+select * from emp where city in
+(select city from emp where age=33);
+
+select * from emp where (city,department) in
+(select city,department from emp where age=33);
+
+select * from emp where salary=
+(select max(salary) from emp where salary<
+(select max(salary) from emp));
+
+with cte as(
+select *,dense_rank() over(order by salary desc) as e from emp
+)
+select * from cte where e=2;
+
+
+select * from emp;
+
+update emp set salary=76000.00 where empid=1;
+
+select * from emp where salary=
+(select distinct salary from emp order by salary desc limit 1 offset 1);
+
+select * from emp where salary=
+(select max(salary) from emp where salary<
+(select max(salary) from emp where salary<
+(select max(salary) from emp)));
+
+select * from emp where salary>
+(select avg(salary) from emp);
+
+select * from emp as e where salary>
+(select avg(salary) from emp where department=e.department);
+
+select * from emp as e where salary =
+(select max(salary) from emp where department=e.department);
+
+select * from emp where city in
+(select city from emp group by city having count(city)>
+(select count(city) from emp where city=
+(select city from emp where name='priya')));
+
+
+
+
+0	35	11:37:00	select * from emp where department=
+ (select department from emp where age=33)
+ LIMIT 0, 1000	Error Code: 1242. Subquery returns more than 1 row	0.015 sec
+
+
+Find employees working in a department where at least one employee earns more than
+70,000.
+
+
+
+
+
+
+
