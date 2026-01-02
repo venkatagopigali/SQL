@@ -1,0 +1,50 @@
+tcl commands :-- transaction control language
+
+transaction :-- sequence of operation which perform on table data like insert,update,delete
+
+commit    -- will store the data permenently
+rollback  -- will retrive the data which is 		stored as temperorly or undo 		the data
+savepoint -- will store the data temperorly
+
+commit;
+rollback;
+savepoint reference_name;
+
+
+dcl  commands:-- data control language
+
+grant  -- giving the permission to users
+revoke -- remove the permissions from users
+
+user creation:
+>>>create user username@localhost identified by 'password';
+
+giving permission:
+
+>>>grant permission(select,insert) on database_name.* to username@localhost;
+
+(create,alter,drop,select,insert,update,delete)
+
+remove the permission:
+
+>>>revoke permission(select) on database_name.* from username@localhost;
+
+delete the user
+
+>>>drop user username@localhost;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
