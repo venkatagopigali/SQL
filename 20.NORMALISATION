@@ -1,0 +1,218 @@
+
+
+�� COMPLETE LESSON: NORMALIZATION (START TO END)
+1️⃣ What is Normalization?
+Normalization is a process in database design that organizes data into tables in such a way that:
+ There is no duplicate data
+ Data is stored logically
+ Anomalies (update, insert, delete problems) are avoided
+ Storage becomes efficient
+ Database integrity improves
+Goal: Break a big table into small connected tables without losing information.
+
+2️⃣ Why Do We Need Normalization?
+Without normalization, databases suffer from:
+❌ 1. Update Anomaly
+You must update the same information in multiple places.
+❌ 2. Insert Anomaly
+You cannot insert data because some other value is missing.
+❌ 3. Delete Anomaly
+Deleting some record unintentional removes important data.
+
+Normalization solves all these.
+
+3️⃣ Normal Forms (NF): Levels of Normalization
+We study mainly:
+ 1NF (First Normal Form)
+ 2NF (Second Normal Form)
+ 3NF (Third Normal Form)
+ BCNF (Boyce-Codd Normal Form)
+ 4NF (Fourth Normal Form)
+ 5NF (Fifth Normal Form) (rarely used)
+Let’s learn each with clear examples.
+
+4️⃣ First Normal Form (1NF)
+Rule:
+✔ No multi-valued attributes
+✔ No repeating groups
+✔ All values must be atomic (single value in each cell)
+❌ Table NOT in 1NF
+StudentI
+D Name Subjects
+1 Rahul Math,
+Science
+2 Aditi English, Math
+Problem: &quot;Subjects&quot; contains multiple values.
+✔ Table in 1NF
+StudentI Name Subject
+
+D
+1 Rahul Math
+1 Rahul Science
+2 Aditi English
+2 Aditi Math
+Now each cell has a single value → 1NF achieved
+
+5️⃣ Second Normal Form (2NF)
+Rule:
+✔ Must already be in 1NF
+✔ No partial dependency
+(A non-key column should NOT depend on part of a composite primary key)
+❌ Table NOT in 2NF
+Table: StudentCourse
+Primary Key = (StudentID, CourseID)
+StudentI
+D
+
+CourseI
+D
+StudentNam
+e
+1 101 Rahul
+2 102 Aditi
+Problem:
+StudentName depends only on StudentID, not on the full key (StudentID + CourseID)
+This is partial dependency.
+✔ Tables in 2NF (After Splitting)
+Students Table
+StudentI
+D
+
+StudentNam
+e
+
+1 Rahul
+2 Aditi
+Enrollment Table
+StudentI
+D
+
+CourseI
+D
+1 101
+2 102
+No more partial dependency → 2NF achieved
+
+6️⃣ Third Normal Form (3NF)
+Rule:
+✔ Must be in 2NF
+✔ No transitive dependency
+(Non-key attribute should not depend on another non-key attribute)
+❌ Table NOT in 3NF
+StudentI
+D Name City Pincod
+e
+1 Ravi Mumbai 400001
+2 Sana Delhi 110001
+Problem:
+City → Pincode
+Pincode depends on City, not directly on StudentID → transitive dependency.
+✔ Tables in 3NF
+Student Table
+StudentI
+D
+
+Name City
+
+1 Ravi Mumbai
+2 Sana Delhi
+City Table
+City Pincod
+e
+Mumbai 400001
+Delhi 110001
+Now no transitive dependency → 3NF achieved
+
+7️⃣ Boyce–Codd Normal Form (BCNF)
+Rule:
+✔ For every functional dependency A → B, A must be a super key
+BCNF is a stronger version of 3NF.
+❌ Example NOT in BCNF
+Cours
+e
+Teache
+r Book
+Math Amit M-Book
+Math Amit Algebra
+Here:
+Teacher → Course (each teacher teaches only one course)
+But Teacher is NOT a key → violates BCNF.
+✔ BCNF Solution
+Split into:
+Teacher Table
+Teache Cours
+
+r e
+Amit Math
+CourseBook Table
+Cours
+e Book
+Math M-Book
+Math Algebra
+
+8️⃣ Fourth Normal Form (4NF)
+Rule:
+✔ No multi-valued dependencies
+Example NOT in 4NF
+Perso
+n
+Languag
+e Hobby
+Ajay Hindi Cricke
+t
+Ajay English Music
+Languages and hobbies are independent.
+✔ Solution: Split into 2 tables
+PersonLanguage
+Perso
+n
+Languag
+e
+Ajay Hindi
+Ajay English
+PersonHobby
+
+Perso
+n Hobby
+Ajay Cricke
+t
+Ajay Music
+
+9️⃣ Fifth Normal Form (5NF)
+Rule:
+✔ No join dependencies
+✔ Table cannot be split further without losing information
+Used mainly in complex enterprise databases.
+
+�� Summary of All Normal Forms
+Normal Form Condition Removes
+1NF Atomic values Repeating groups
+2NF No partial dependency Partial dependency
+3NF No transitive dependency Transitive
+dependency
+BCNF Every determinant is key Non-key determinant
+4NF No multivalued
+
+dependency Multivalued relations
+5NF No join dependency Complex redundancy
+
+1️⃣1️⃣ Practice Questions for Students
+Q1. Convert the following table to 1NF
+EmpID Name Skills
+
+101 John Java,
+Python
+
+Q2. Identify the partial dependency
+Table: (StudentID, CourseID) → StudentName, CourseName
+
+Q3. Remove transitive dependency
+| ItemID | ItemName | Category | TaxRate |
+Category → TaxRate
+
+Q4. Is the table below in BCNF? Why?
+Teacher → Subject
+Subject → Room
+
+Q5. Give any real-life example of a multivalued dependency
+
