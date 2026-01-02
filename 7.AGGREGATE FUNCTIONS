@@ -1,0 +1,9 @@
+aggregate functions: will combine the no.of cells of data into single cell based these 
+
+sum()    -- will add the all values
+min()    -- will return the lowest value
+max()    -- will return highest value
+avg()    -- calculate (sum of num/count of num)
+count()  -- will count the cell which are contain data
+
+>>>select agg(column_name) from table_name;
