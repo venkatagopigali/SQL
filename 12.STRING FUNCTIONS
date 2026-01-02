@@ -1,0 +1,51 @@
+STRING FUNCTIONS :--
+
+CONCAT('STR1','STR2')   -- WILL COMBINE TWO OR MORE STRINGS 
+UPPER('STR')   - WILL CONVERT INTO UPPER CASE LETTERS
+LOWER('STR')   - WILL CONVERT INTO LOWER CASE LETTERS
+LENGTH('str')  -- will return no.of characters in a string
+REPLACE('str','old','new')    -- will modify actual value
+SUBSTR('str','start',no.of char)  -- will split the string 
+LEFT('str',no.of char)    -- will split the string from 			left side
+RIGHT('str',no.of char) -- will split the string from right 				side
+reverse('str') -- will reverese the string
+
+
+===============================================================
+SELECT CONCAT('GOPI','  ','GALI','@@@@@@');
+
+USE D6R;
+
+SELECT * FROM ECO;
+
+SELECT *,CONCAT(CUSTOMERNAME,' ',PRODUCT,QUANTITY,ORDERDATE) FROM ECO;
+
+SELECT lower('RAVI');
+
+select *,upper(customername) from eco;
+
+SELECT *,LoweR(CUSTOMERNAME) FROM ECO;
+
+select length('10000 coders     ');
+
+select *,length(customername) from eco;
+
+select rEplaCE('chaitanya','chaitanya','@');
+
+select *,concat(replace(customername,'Vijay','@@'),'-----',replace(category,'Office','OFF')) from eco;
+
+
+
+select right('hyderabad',3);
+
+select *,right(customername,3) from eco;
+
+select substr('hyderabad',-3,5);
+
+select reverse('ram');
+
+select *,right(concat(reverse(customername),reverse(orderid)),4) from eco;
+
+select *,reverse(orderdate) from eco;
+
+
