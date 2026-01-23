@@ -1,15 +1,25 @@
 date functions : will perform on date type of data
 
-now()    -- will return present date and time
-current_date() (or)curdate() -- will return present date
-current_time() (or)curtime() -- will return present time
-date_add('yyyy-mm-dd',interval days_count day)--
+now()    -- 
+	will return present date and time
+current_date() (or)curdate() -- 
+	will return present date
+current_time() (or)curtime() --
+	will return present time
+date_add('yyyy-mm-dd',interval days_count day/month/year)--
  	will add no.of day to given date
-date_sub('yyyy-mm-dd',interval days_count day)--
+date_sub('yyyy-mm-dd',interval days_count day/month/year)--
 	will remove no.of days from given date
 
 datediff('yyyy-mm-dd','yyyy-mm-dd') --
-will count the no.of days between two dates
+	will count the no.of days between two dates
+
+dayname('yyyy-mm-dd') -- 
+	will return day name
+monthname('yyyy-mm-dd') -- 
+	will return month name
+
+
 
 extract() --
 
