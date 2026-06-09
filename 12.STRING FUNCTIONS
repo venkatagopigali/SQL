@@ -9,6 +9,7 @@ SUBSTR('str','start',no.of char)  -- will split the string
 LEFT('str',no.of char)    -- will split the string from 			left side
 RIGHT('str',no.of char) -- will split the string from right 				side
 reverse('str') -- will reverese the string
+trim(str)    -- will remove the front and backside spaces
 
 
 ===============================================================
